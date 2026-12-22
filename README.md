@@ -19,4 +19,4 @@ A web-based Hospital Appointment and Patient Management System built with **PHP*
 3. Open **phpMyAdmin** (`http://localhost/phpmyadmin`), create a database named `hospital_db`, and set up the `patients` and `appointments` tables.
 4. Update database credentials in `database.php` if necessary.
 5. Open your browser and navigate to `http://localhost/hospital_project`.
-6.
+
