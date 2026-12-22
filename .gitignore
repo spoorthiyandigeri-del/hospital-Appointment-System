@@ -1,2 +1,25 @@
+# Environment and secret files
 .env
+.env.*
+!.env.example
+
+# Database backup files
+*.sql
+*.sql.zip
+
+# Temporary files
 *.log
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Dependencies (if installed using Composer)
+/vendor/
