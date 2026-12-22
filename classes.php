@@ -1,6 +1,5 @@
 <?php
 
-// 1. Encapsulation: Patient Class
 class Patient
 {
     public $name;
@@ -38,7 +37,6 @@ class Patient
     }
 }
 
-// 2. Factory Pattern: Doctor Creation
 class Doctor
 {
     public $name;
@@ -56,7 +54,6 @@ class DoctorFactory
     }
 }
 
-// 3. Strategy Pattern: Fee Calculation
 interface FeeStrategy { public function calculateFee(); }
 class OnlineFee implements FeeStrategy { public function calculateFee() { return 500; } }
 class OfflineFee implements FeeStrategy { public function calculateFee() { return 300; } }
@@ -68,7 +65,6 @@ class FeeCalculator
     public function getFee() { return $this->strategy->calculateFee(); }
 }
 
-// 4. Facade Pattern + Dependency Injection: Booking Appointments
 class AppointmentFacade
 {
     private $pdo;
@@ -81,7 +77,6 @@ class AppointmentFacade
     }
 }
 
-// 5. Command Pattern: Cancelling Appointments
 interface Command { public function execute(); }
 
 class CancelAppointmentCommand implements Command
@@ -102,14 +97,12 @@ class CancelAppointmentCommand implements Command
     }
 }
 
-// 6. Abstract Factory Pattern: Notifications
 interface NotificationFactory { public function createNotification(); }
 class SMSNotification { public function send($message) { echo "SMS: " . $message; } }
 class EmailNotification { public function send($message) { echo "Email: " . $message; } }
 class SMSFactory implements NotificationFactory { public function createNotification() { return new SMSNotification(); } }
 class EmailFactory implements NotificationFactory { public function createNotification() { return new EmailNotification(); } }
 
-// 7. Adapter Pattern: Legacy Alert System
 interface NotificationSender { public function send($message); }
 class OldHospitalAlert { public function sendAlert($text) { echo "Old alert system: " . $text; } }
 
@@ -119,8 +112,6 @@ class NotificationAdapter implements NotificationSender
     public function __construct(OldHospitalAlert $oldAlert) { $this->oldAlert = $oldAlert; }
     public function send($message) { $this->oldAlert->sendAlert($message); }
 }
-
-// 8. Decorator Pattern: Extra Services
 interface AppointmentService { public function getDescription(); }
 class BasicAppointment implements AppointmentService { public function getDescription() { return "Doctor consultation"; } }
 
