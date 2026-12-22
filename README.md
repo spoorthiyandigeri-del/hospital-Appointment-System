@@ -1,6 +1,6 @@
 # Hospital Appointment and Patient Management System
 
-A web-based Hospital Appointment and Patient Management System built with **PHP**, **MySQL**, and **PDO** using XAMPP. This project demonstrates object-oriented programming principles (encapsulation, dependency injection) alongside eight core software design patterns.
+A web-based Hospital Appointment and Patient Management System built with **PHP**, **MySQL**, and **PDO** using XAMPP. This project demonstrates object-oriented programming principles (encapsulation, dependency injection) alongside core software features.
 
 ## Features
 * **Patient Management**: Register and manage patient profiles using encapsulated `Patient` models.
