@@ -18,22 +18,14 @@ class Patient
 
     public function setAge($age)
     {
-        if ($age > 0 && $age <= 120) {
-            $this->age = $age;
-        } else {
+        if ($age <= 0 || $age > 120) {
             throw new Exception("Enter a valid age");
         }
+        $this->age = $age;
     }
 
-    public function getAge()
-    {
-        return $this->age;
-    }
-
-    public function getPhone()
-    {
-        return $this->phone;
-    }
+    public function getAge() { return $this->age; }
+    public function getPhone() { return $this->phone; }
 
     public function getDetails()
     {
@@ -49,93 +41,48 @@ class Patient
 // 2. Factory Pattern: Doctor Creation
 class Doctor
 {
-    public function __construct(public string $name) {}
+    public $name;
+    public function __construct($name) { $this->name = $name; }
 }
 
 class DoctorFactory
 {
     public static function createDoctor($department)
     {
-        switch ($department) {
-            case "Cardiology":
-                return new Doctor("Dr. Kumar");
-            case "Dentist":
-                return new Doctor("Dr. Priya");
-            case "General":
-                return new Doctor("Dr. Arun");
-            default:
-                throw new Exception("Doctor not available");
-        }
+        if ($department == "Cardiology") return new Doctor("Dr. Kumar");
+        if ($department == "Dentist") return new Doctor("Dr. Priya");
+        if ($department == "General") return new Doctor("Dr. Arun");
+        throw new Exception("Doctor not available");
     }
 }
 
 // 3. Strategy Pattern: Fee Calculation
-interface FeeStrategy
-{
-    public function calculateFee();
-}
-
-class OnlineFee implements FeeStrategy
-{
-    public function calculateFee()
-    {
-        return 500;
-    }
-}
-
-class OfflineFee implements FeeStrategy
-{
-    public function calculateFee()
-    {
-        return 300;
-    }
-}
+interface FeeStrategy { public function calculateFee(); }
+class OnlineFee implements FeeStrategy { public function calculateFee() { return 500; } }
+class OfflineFee implements FeeStrategy { public function calculateFee() { return 300; } }
 
 class FeeCalculator
 {
     private $strategy;
-
-    public function __construct(FeeStrategy $strategy)
-    {
-        $this->strategy = $strategy;
-    }
-
-    public function getFee()
-    {
-        return $this->strategy->calculateFee();
-    }
+    public function __construct(FeeStrategy $strategy) { $this->strategy = $strategy; }
+    public function getFee() { return $this->strategy->calculateFee(); }
 }
 
 // 4. Facade Pattern + Dependency Injection: Booking Appointments
 class AppointmentFacade
 {
     private $pdo;
-
-    public function __construct(PDO $pdo)
-    {
-        $this->pdo = $pdo;
-    }
+    public function __construct(PDO $pdo) { $this->pdo = $pdo; }
 
     public function bookAppointment($patientId, $doctor, $date, $time)
     {
-        $sql = "INSERT INTO appointments (patient_id, doctor, appointment_date, appointment_time) 
-                VALUES (?, ?, ?, ?)";
-        $stmt = $this->pdo->prepare($sql);
-
-        return $stmt->execute([
-            $patientId,
-            $doctor,
-            $date,
-            $time
-        ]);
+        $stmt = $this->pdo->prepare("INSERT INTO appointments (patient_id, doctor, appointment_date, appointment_time) VALUES (?, ?, ?, ?)");
+        return $stmt->execute([$patientId, $doctor, $date, $time]);
     }
 }
 
 // 5. Command Pattern: Cancelling Appointments
-interface Command
-{
-    public function execute();
-}
+interface Command { public function execute(); }
 
 class CancelAppointmentCommand implements Command
 {
@@ -150,105 +97,36 @@ class CancelAppointmentCommand implements Command
 
     public function execute()
     {
-        $stmt = $this->pdo->prepare(
-            "UPDATE appointments SET status = 'Cancelled' WHERE id = ?"
-        );
+        $stmt = $this->pdo->prepare("UPDATE appointments SET status = 'Cancelled' WHERE id = ?");
         return $stmt->execute([$this->appointmentId]);
     }
 }
 
 // 6. Abstract Factory Pattern: Notifications
-interface NotificationFactory
-{
-    public function createNotification();
-}
-
-class SMSNotification
-{
-    public function send($message)
-    {
-        echo "SMS: " . $message;
-    }
-}
-
-class EmailNotification
-{
-    public function send($message)
-    {
-        echo "Email: " . $message;
-    }
-}
-
-class SMSFactory implements NotificationFactory
-{
-    public function createNotification()
-    {
-        return new SMSNotification();
-    }
-}
-
-class EmailFactory implements NotificationFactory
-{
-    public function createNotification()
-    {
-        return new EmailNotification();
-    }
-}
+interface NotificationFactory { public function createNotification(); }
+class SMSNotification { public function send($message) { echo "SMS: " . $message; } }
+class EmailNotification { public function send($message) { echo "Email: " . $message; } }
+class SMSFactory implements NotificationFactory { public function createNotification() { return new SMSNotification(); } }
+class EmailFactory implements NotificationFactory { public function createNotification() { return new EmailNotification(); } }
 
 // 7. Adapter Pattern: Legacy Alert System
-interface NotificationSender
-{
-    public function send($message);
-}
-
-class OldHospitalAlert
-{
-    public function sendAlert($text)
-    {
-        echo "Old alert system: " . $text;
-    }
-}
+interface NotificationSender { public function send($message); }
+class OldHospitalAlert { public function sendAlert($text) { echo "Old alert system: " . $text; } }
 
 class NotificationAdapter implements NotificationSender
 {
     private $oldAlert;
-
-    public function __construct(OldHospitalAlert $oldAlert)
-    {
-        $this->oldAlert = $oldAlert;
-    }
-
-    public function send($message)
-    {
-        $this->oldAlert->sendAlert($message);
-    }
+    public function __construct(OldHospitalAlert $oldAlert) { $this->oldAlert = $oldAlert; }
+    public function send($message) { $this->oldAlert->sendAlert($message); }
 }
 
 // 8. Decorator Pattern: Extra Services
-interface AppointmentService
-{
-    public function getDescription();
-}
-
-class BasicAppointment implements AppointmentService
-{
-    public function getDescription()
-    {
-        return "Doctor consultation";
-    }
-}
+interface AppointmentService { public function getDescription(); }
+class BasicAppointment implements AppointmentService { public function getDescription() { return "Doctor consultation"; } }
 
 class ReminderDecorator implements AppointmentService
 {
     private $appointment;
-
-    public function __construct(AppointmentService $appointment)
-    {
-        $this->appointment = $appointment;
-    }
-
-    public function getDescription()
-    {
-        return $this->appointment->getDescription() . " + Appointment reminder";
-    }
+    public function __construct(AppointmentService $appointment) { $this->appointment = $appointment; }
+    public function getDescription() { return $this->appointment->getDescription() . " + Appointment reminder"; }
 }
